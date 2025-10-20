@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LoanService</name>
+    </assembly>
+    <members>
+        <member name="M:LoanService.Controllers.LoansController.GetAll(System.Nullable{LoanService.Models.LoanStatus},System.Nullable{System.Decimal},System.Nullable{System.Decimal},System.Nullable{System.Int32},System.Nullable{System.Int32})">
+            <summary>
+            Получает список всех заявок с возможностью фильтрации.
+            </summary>
+            <remarks>
+            Можно фильтровать по статусу, сумме и сроку займа.
+            Пример запроса:
+            
+            `GET /api/loans?status=Published&amp;minAmount=1000&amp;maxTerm=30`
+            
+            </remarks>
+            <param name="status">Статус заявки: Published (0) или Unpublished (1).</param>
+            <param name="minAmount">Минимальная сумма займа.</param>
+            <param name="maxAmount">Максимальная сумма займа.</param>
+            <param name="minTerm">Минимальный срок займа (в днях).</param>
+            <param name="maxTerm">Максимальный срок займа (в днях).</param>
+            <returns>Список заявок, соответствующих заданным фильтрам.</returns>
+            <response code="200">Возвращает список заявок</response>
+        </member>
+        <member name="M:LoanService.Controllers.LoansController.Create(LoanService.Dto.CreateLoanDto)">
+            <summary>
+            Создаёт новую заявку на займ.
+            </summary>
+            <remarks>
+            Пример запроса:
+            
+            ```json
+            {
+              "number": "LOAN-1234abcd",
+              "amount": 50000,
+              "termValue": 30,
+              "interestRate": 12.5
+            }
+            ```
+            
+            Заявка по умолчанию создаётся со статусом <b>Published</b>.
+            </remarks>
+            <param name="createdDto">Данные новой заявки.</param>
+            <returns>Созданная заявка с присвоенным временем создания и изменением статуса.</returns>
+            <response code="201">Заявка успешно создана.</response>
+            <response code="400">Некорректные данные или отсутствует обязательное поле.</response>
+            <response code="409">Заявка с таким номером уже существует.</response>
+        </member>
+        <member name="M:LoanService.Controllers.LoansController.ToggleStatus(System.String)">
+            <summary>
+            Переключает статус заявки между Published и Unpublished.
+            </summary>
+            <remarks>
+            Используется для снятия заявки с публикации или повторного возврата.
+            
+            Пример запроса:
+            
+            `PATCH /api/loans/LOAN-1234abcd/toggle-status`
+            
+            Пример ответа:
+            ```json
+            {
+              "number": "LOAN-1234abcd",
+              "amount": 50000,
+              "termValue": 30,
+              "interestValue": 12.5,
+              "status": "Unpublished",
+              "createdAt": "2025-10-19T18:30:00Z",
+              "modifiedAt": "2025-10-19T20:00:00Z"
+            }
+            ```
+            </remarks>
+            <param name="number">Уникальный номер заявки (например, LOAN-1234abcd).</param>
+            <returns>Обновлённая заявка с изменённым статусом.</returns>
+            <response code="200">Статус успешно изменён.</response>
+            <response code="404">Заявка с указанным номером не найдена.</response>
+        </member>
+        <member name="T:LoanService.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:LoanService.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LoanService.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LoanService.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>
